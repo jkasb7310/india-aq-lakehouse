@@ -107,12 +107,4 @@ Sandbox note: BigQuery sandbox partitions expire 60 days after their partition d
 | `scripts/deploy_bigquery_sandbox.sh` | Free path: BigQuery load + dbt build |
 | `scripts/deploy_gcp_paid_dataproc.sh` | Paid path: Dataproc Serverless + partitioned BigQuery |
 
-## Interview notes: questions to be ready for
 
-1. **Why quarantine instead of drop?** Dropped rows are invisible; quarantined rows can be counted, audited and replayed if a rule turns out wrong.
-2. **Why null out AQI above 500 instead of capping at 500?** Capping invents a value. CPCB's scale ends at 500, so anything above is a calculation or sensor fault, not a real reading.
-3. **Why clustering, and why no partitioning in the sandbox?** Most queries filter on a city, so clustering by city and station sorts the data and lets BigQuery skip blocks. On a billed project you would also partition by month; the sandbox expires partitions 60 days after their date, which would delete this 2015 to 2020 data on arrival.
-4. **What is the medallion layout?** Bronze keeps raw data exactly as received so any bug can be replayed; silver holds cleaned, validated data; gold (here the dbt marts in BigQuery) holds business-ready aggregates.
-5. **Why Parquet between Databricks and BigQuery?** Columnar, compressed (220 MB CSV became 48 MB) and carries its own schema, so the load needs no schema file.
-6. **Why keep timestamps as IST wall clock?** The source is local Indian time. The Spark session runs in UTC so values are written unchanged, and the column is named `reading_ts_ist` to make that explicit.
-7. **What would you add next?** Incremental loads instead of full overwrite, Dataplex data quality scans, a streaming path (Pub/Sub to Dataflow) and an AI agent over the marts.
