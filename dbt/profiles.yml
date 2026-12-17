@@ -1,0 +1,18 @@
+india_aq:
+  target: local
+  outputs:
+    # Local development: DuckDB reads the Parquet written by the Spark job
+    local:
+      type: duckdb
+      path: ../data/aq.duckdb
+      threads: 2
+      settings:
+        TimeZone: UTC
+    # Production: BigQuery (run from Cloud Shell, auth via gcloud)
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: aq_analytics
+      location: asia-south1
+      threads: 4

@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: stg_station_hour
+    columns:
+      - name: station_id
+        tests: [not_null]
+      - name: city
+        tests: [not_null]
+      - name: aqi_bucket
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Good', 'Satisfactory', 'Moderate', 'Poor', 'Very Poor', 'Severe']
+  - name: fct_city_daily
+    columns:
+      - name: city
+        tests: [not_null]
+      - name: reading_date
+        tests: [not_null]
+  - name: city_monthly_ranking
+    columns:
+      - name: pollution_rank
+        tests: [not_null]
+  - name: station_data_coverage
+    columns:
+      - name: station_id
+        tests: [unique, not_null]

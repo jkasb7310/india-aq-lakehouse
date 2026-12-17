@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: aq_raw
+    schema: aq_raw
+    tables:
+      - name: station_hour
+        description: Curated hourly readings written by the PySpark job (after DQ rules R1 to R6)
+        meta:
+          external_location: "read_parquet('../data/out/curated/station_hour/*/*.parquet', hive_partitioning=true)"

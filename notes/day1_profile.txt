@@ -1,0 +1,28 @@
+Columns: ['StationId', 'Datetime', 'PM2.5', 'PM10', 'NO', 'NO2', 'NOx', 'NH3', 'CO', 'SO2', 'O3', 'Benzene', 'Toluene', 'Xylene', 'AQI', 'AQI_Bucket']
+Rows: 2,589,083
+Stations with data: 110 of 230 listed
+Cities: 127
+Date range: 2015-01-01 01:00:00 to 2020-07-01 00:00:00
+
+Missing values per column (%):
+Xylene        80.1
+NH3           47.8
+PM10          43.2
+Toluene       40.3
+Benzene       33.3
+SO2           28.7
+O3            28.0
+PM2.5         25.0
+AQI_Bucket    22.0
+AQI           22.0
+NO            21.4
+NO2           20.4
+CO            19.3
+NOx           19.0
+Datetime       0.0
+StationId      0.0
+
+Suspicious values per column (negative, or above 1000):
+  AQI: 0 negative, 2,728 above 1000
+
+Duplicate station-hour rows: 0
