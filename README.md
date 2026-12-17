@@ -16,6 +16,14 @@ flowchart LR
     H --> I[dbt: 4 models + 11 data tests<br/>aq_analytics]
 ```
 
+## Verified run (Dec 2026)
+
+| Stage | Platform | Result |
+| --- | --- | --- |
+| Bronze, silver, quarantine, DQ report | Databricks Free Edition (serverless) | 2,589,083 in, 2,319,535 curated, 269,548 quarantined; reconciliation passed |
+| Load + dbt build | BigQuery sandbox (asia-south1) | 15 of 15 passed (4 models, 11 data tests) in 13 s |
+| Marts | BigQuery | 28,108 city-days, 911 city-months, 26 cities |
+
 ## Data
 
 [Air Quality Data in India (2015 to 2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india), compiled from CPCB's public monitoring data. The pipeline uses `station_hour.csv` (hourly readings) and `stations.csv` (station to city mapping).
